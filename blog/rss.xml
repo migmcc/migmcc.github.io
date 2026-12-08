@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>MIGMCC · Logbook</title>
+    <link>https://migmcc.com/blog/</link>
+    <description>A journal about engineering, software and the decisions that make work easier to verify.</description>
+    <language>en</language>
+    <atom:link rel="self" type="application/rss+xml" href="https://migmcc.com/blog/rss.xml" />
+  </channel>
+</rss>

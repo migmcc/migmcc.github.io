@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://migmcc.com/sitemap.xml

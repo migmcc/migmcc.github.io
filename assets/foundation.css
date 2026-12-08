@@ -1,0 +1,57 @@
+.skip { border-radius: 6px; }
+.fragment-navigation { scroll-behavior: auto !important; }
+.languages a { display: inline-flex; align-items: center; }
+.languages a:focus-visible, .filter:focus-visible { outline: 2px solid #90e6ff; outline-offset: 3px; }
+.content [tabindex="-1"]:focus-visible, .page [tabindex="-1"]:focus-visible {
+  outline: 2px solid #90e6ff;
+  outline-offset: 5px;
+}
+.page {
+  width: min(100% - 2rem, 1020px);
+  min-height: calc(100svh - 110px);
+  margin-inline: auto;
+  padding-block: calc(var(--header) + 56px) 56px;
+}
+.page h1 { margin: 0 0 20px; font-size: clamp(2.2rem, 6vw, 4.5rem); line-height: 1.08; letter-spacing: -.045em; }
+.page h2 { font-size: 1.3rem; line-height: 1.25; }
+.page .section-intro { max-width: 62ch; }
+.section .cta, .page .cta { min-height: 44px; margin-top: 12px; }
+.content .criatek-feature {
+  border: 1px solid #335a76;
+  border-radius: 18px;
+  padding-inline: clamp(18px, 4vw, 48px);
+  background: linear-gradient(120deg, #10243a, #0a1626);
+}
+.project-category, .project-status { color: #b7c8db; font-size: .9rem; }
+.card h2 a, .page-links a { text-decoration: underline; text-underline-offset: .2em; }
+.card h2 a:hover, .page-links a:hover { color: #90e6ff; }
+.page .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr)); gap: 16px; }
+.page .card { position: static; min-width: 0; height: auto; }
+.page .card h2 { margin: 10px 0; }
+.project-status { margin-top: 12px; }
+.catalogue-search { margin-block: 24px; }
+.filter-label { display: block; margin-bottom: 6px; }
+.filter {
+  display: block;
+  width: min(100%, 30rem);
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #597791;
+  border-radius: 8px;
+  background: #0a1422;
+  color: #f4f7fb;
+  font: inherit;
+}
+.page-links { display: flex; flex-wrap: wrap; gap: 16px; }
+.page-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.legacy-anchor { display: block; }
+.footer a { display: inline-flex; align-items: center; min-height: 44px; }
+[hidden] { display: none !important; }
+html:not(.js) .motion { display: none; }
+@media (max-width: 760px) {
+  .nav { max-height: calc(100dvh - var(--header) - 12px); overflow: auto; }
+  .nav a { min-height: 44px; }
+  html:not(.js) .menu { display: none; }
+  html:not(.js) .header { position: relative; height: auto; min-height: var(--header); flex-wrap: wrap; }
+  html:not(.js) .nav { display: flex; position: static; flex: 1 0 100%; order: 4; flex-flow: row wrap; gap: 8px 16px; }
+}

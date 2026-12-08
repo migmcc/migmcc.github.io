@@ -1,0 +1,41 @@
+MIGMCC | Homepage V0.8 | Observatório Cinematográfico
+Revisão local / Local review | 08/12/2026
+
+BL-001 PT-PT: 17 PASS · 5 WARN · 0 FAIL
+BL-001 EN:    17 PASS · 5 WARN · 0 FAIL
+IPHONE_PHYSICAL_TEST = PASS
+
+PT
+Miguel aprovou o ensaio físico em Safari. A hero, a âncora P1 e o
+retorno ao topo passaram. Também foram verificados o catálogo bilingue,
+o esquema Quality Docs Validator, as duas orientações da CriaTek,
+zoom a 200%, movimento reduzido, VoiceOver e a ligação LinkedIn.
+P1 passou em PT-PT e EN no ensaio automatizado. WebKit emulado: 10/10.
+
+Os cinco avisos da ronda auxiliar foram aceites nesta revisão local.
+1. Geometria: posição, navegação e alvos foram verificados.
+2. Alt vazio: usado apenas nas oito imagens decorativas.
+3. axe incompleto: complementado pelos testes manuais e pelo iPhone.
+4. Sitemap noutro host: domínio canónico de produção; as 26 rotas
+   foram verificadas localmente. A validação HTTPS externa segue o corte.
+5. Lighthouse: os dois idiomas passaram os limites no laboratório.
+   A cache e as métricas de campo ficam para depois da publicação autorizada.
+
+EN
+Miguel approved physical testing in Safari. The hero, the P1 anchor and
+the back-to-top behaviour passed. The bilingual catalogue, the Quality
+Docs Validator diagram, both CriaTek orientations, 200% zoom,
+reduced motion, VoiceOver and the LinkedIn link were checked.
+P1 passed in PT-PT and EN in automated checks. Emulated WebKit: 10/10.
+
+All five warnings from the supplementary round were accepted for this
+local review.
+1. Geometry: layout, navigation and targets were checked.
+2. Empty alt: used for the eight decorative images only.
+3. Incomplete axe checks: supplemented by manual and physical iPhone checks.
+4. Cross-origin sitemap: points to the production canonical domain. All
+   26 routes were checked locally. External HTTPS validation follows cutover.
+5. Lighthouse: both languages met the laboratory limits. Cache and field
+   metrics can be checked after authorised publication.
+
+Local review only. Publication requires separate owner authorisation.
