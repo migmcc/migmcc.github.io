@@ -55,3 +55,49 @@ html:not(.js) .motion { display: none; }
   html:not(.js) .header { position: relative; height: auto; min-height: var(--header); flex-wrap: wrap; }
   html:not(.js) .nav { display: flex; position: static; flex: 1 0 100%; order: 4; flex-flow: row wrap; gap: 8px 16px; }
 }
+/* Reflow at 360–390 physical pixels and 200% browser zoom. */
+@media (max-width: 240px) {
+  .header {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .header .brand,
+  .header .brand svg {
+    width: 43px;
+  }
+  .header .languages a {
+    min-width: 27px;
+    justify-content: center;
+    padding-inline: 3px;
+  }
+  .header .menu {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .v2-page .portrait-reserve > div {
+    width: 100%;
+    min-height: 0;
+  }
+  .internal-page .v2-shell h2,
+  .internal-page .page h1 {
+    overflow-wrap: anywhere;
+  }
+  .obs-final .magazine-header .edition-state {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+}
+
+/* Give the metallic gradient room to paint ascenders and descenders. */
+.journal-page .journal-shell h1,
+.journal-page .journal-article-head.journal-long-title h1,
+.internal-page .v2-shell h1,
+.internal-page .internal-opening h1 {
+  line-height: 1.1;
+  padding-block: .025em .07em;
+  padding-inline-end: .08em;
+}
+.journal-page .journal-shell h1 {
+  letter-spacing: -.052em;
+}
+
