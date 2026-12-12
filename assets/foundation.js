@@ -50,7 +50,7 @@
     .filter(item => item.section);
   const projects = [...document.querySelectorAll('#projects article[id^="showcase-"]')];
   const readingArea = document.querySelector('main') || document.body;
-  const transferKey = 'migmcc.language-position';
+  const transferKey = 'migmcc.language-position.v31';
   const chapterFromHash = () => sections.find(item => item.link.hash === location.hash);
   let requestedChapter = chapterFromHash();
   let active;
@@ -123,45 +123,74 @@
     if (parent) mark(parent, 'location');
   }
 
+  const interiorBlocks = sections.length ? [] : [...readingArea.querySelectorAll('header, section, article')];
+
+  function languageReadingLine() {
+    const view = visualViewport;
+    const top = view?.offsetTop || 0;
+    const headerBottom = Math.max(top, header.getBoundingClientRect().bottom);
+    return Math.max(headerBottom + 1, Math.min(headerBottom + 64, top + (view?.height || innerHeight) * .25));
+  }
+
+  function readingBlock(line) {
+    if (sections.length) return anchorAt(line, sectionAt(line));
+    return interiorBlocks.findLast(block => {
+      if (!block.getClientRects().length) return false;
+      const bounds = block.getBoundingClientRect();
+      return bounds.top <= line && line <= bounds.bottom;
+    });
+  }
+
   translation.addEventListener('click', event => {
     update();
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
         event.altKey || event.shiftKey) return;
     try {
-      sessionStorage.removeItem(transferKey);
       if (scrollY <= 1) return;
-      const line = readingLine();
-      const anchor = anchorAt(line, sectionAt(line));
+      const line = languageReadingLine();
+      const anchor = readingBlock(line);
       const area = (anchor || readingArea).getBoundingClientRect();
       const fraction = Math.max(0, Math.min(1, (line - area.top) / Math.max(1, area.height)));
+      const destination = new URL(translation.href);
+      const token = Date.now().toString(36);
       sessionStorage.setItem(transferKey, JSON.stringify({
-        target: translation.pathname + translation.hash, anchor: anchor?.id,
-        fraction, keyboard: event.detail === 0,
+        token, target: destination.pathname + destination.search,
+        hash: destination.hash, id: anchor?.id, block: interiorBlocks.indexOf(anchor),
+        tag: anchor?.localName, fraction,
+        keyboard: event.detail === 0,
       }));
+      // Avoid native fragment scrolling. The destination repaints at the resolved reading point.
+      destination.hash = '';
+      destination.searchParams.set('migmcc-pos', token);
+      event.preventDefault();
+      location.assign(destination.href);
     } catch {
       // The visible chapter link remains usable when session storage is disabled.
     }
   });
 
-  window.addEventListener('pageshow', () => {
-    let transfer;
-    try {
-      transfer = JSON.parse(sessionStorage.getItem(transferKey));
-      if (!transfer || transfer.target !== location.pathname + location.hash) return;
-      sessionStorage.removeItem(transferKey);
-    } catch {
-      return;
-    }
-    const anchor = transfer.anchor ? document.getElementById(transfer.anchor) : readingArea;
-    if (!anchor || !Number.isFinite(transfer.fraction)) return;
-    // Let native fragment scrolling settle before applying the reading offset.
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      const area = anchor.getBoundingClientRect();
-      window.scrollTo({ top: scrollY + area.top + area.height * transfer.fraction - readingLine(),
-        behavior: 'instant' });
-      if (transfer.keyboard) header.querySelector('.languages a.active').focus({ preventScroll: true });
-      update();
-    }));
+  const transfer = window.migmccLanguagePosition;
+  if (!transfer) return;
+  const { state, reveal } = transfer;
+  const matched = (state.id && document.getElementById(state.id)) || interiorBlocks[state.block];
+  const anchor = matched && matched.localName === state.tag ? matched : readingArea;
+  if (!Number.isFinite(state.fraction)) {
+    reveal();
+    return;
+  }
+  function restore() {
+    const area = anchor.getBoundingClientRect();
+    const top = scrollY + area.top + area.height * state.fraction - languageReadingLine();
+    scrollTo({ top, behavior: 'instant' });
+  }
+  restore();
+  // Confirm the position before revealing, after the final layout and hero initialization.
+  requestAnimationFrame(() => {
+    if (window.migmccLanguagePosition !== transfer) return;
+    restore();
+    reveal();
+    if (state.keyboard) header.querySelector('.languages a.active').focus({ preventScroll: true });
+    update();
   });
 })();
 

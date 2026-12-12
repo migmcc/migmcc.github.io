@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-PT">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; connect-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; form-action &#x27;none&#x27;">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-+qs3sB3qQs2HvHdAoOWyc2K7MxKQ2egpKgfmwDH7Zfg=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; connect-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; form-action &#x27;none&#x27;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,7 +16,54 @@
 <link rel="alternate" hreflang="pt-PT" href="https://migmcc.com/pt/projects/project-pilot/">
 <link rel="alternate" hreflang="x-default" href="https://migmcc.com/projects/project-pilot/">
   <title>ProjectPilot · MIGMCC</title>
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');
+// An ordinary locale switch has one scroll owner. Hide only that incoming document.
+(() => {
+  const url = new URL(location.href);
+  const token = url.searchParams.get('migmcc-pos');
+  if (!token) return;
+  url.searchParams.delete('migmcc-pos');
+
+  let state;
+  try {
+    state = JSON.parse(sessionStorage.getItem('migmcc.language-position.v31'));
+    if (state?.token === token) sessionStorage.removeItem('migmcc.language-position.v31');
+  } catch {
+    // Storage can be unavailable in the browser.
+  }
+  if (state?.token !== token || state.target !== url.pathname + url.search) {
+    history.replaceState(history.state, '', url.href);
+    return;
+  }
+
+  const root = document.documentElement;
+  const previousRestoration = history.scrollRestoration;
+  history.scrollRestoration = 'manual';
+  root.style.visibility = 'hidden';
+  history.replaceState(history.state, '', url.href);
+  // Keep the address free of fragments during initial navigation. Chromium can
+  // perform a native fragment scroll even when replaceState added it early.
+  window.addEventListener('pageshow', () => requestAnimationFrame(() => {
+    if (!state.hash) return;
+    url.hash = state.hash;
+    history.replaceState(history.state, '', url.href);
+  }), { once: true });
+
+  const reveal = () => {
+    clearTimeout(deadline);
+    history.scrollRestoration = previousRestoration;
+    root.style.removeProperty('visibility');
+    delete window.migmccLanguagePosition;
+  };
+  // If the deferred script cannot run, the translated page remains accessible.
+  const deadline = setTimeout(() => {
+    if (state.id) document.getElementById(state.id)?.scrollIntoView({ behavior: 'instant' });
+    reveal();
+  }, 3000);
+  window.migmccLanguagePosition = { state, reveal };
+})();
+
+</script>
   <link rel="stylesheet" href="/assets/v08.css">
   <link rel="stylesheet" href="/assets/foundation.css">
   <link rel="stylesheet" href="/assets/release-v2.css">
